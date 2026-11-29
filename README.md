@@ -2,6 +2,12 @@
 
 Aplikasi web untuk manajemen operasional Lembaga Amil Zakat PERSIS.
 
+> **Catatan:** repository ini adalah *fork* dari proyek kelompok
+> ([ayunirizky700-cell/laz-persis](https://github.com/ayunirizky700-cell/laz-persis)).
+>
+> **Bagian yang dikerjakan penulis:** modul Muzakki, Mustahik, Amil, Master Data, dan Laporan.
+>
+
 ## Fitur
 
 - Login multi-role (Super Admin, Amil, Pimpinan)
@@ -32,7 +38,7 @@ Aplikasi web untuk manajemen operasional Lembaga Amil Zakat PERSIS.
 
 ```bash
 # 1. Clone project
-git clone https://github.com/ayunirizky700-cell/laz-persis.git
+git clone https://github.com/desilestari19/laz-persis.git
 cd laz-persis
 
 # 2. Install dependency
@@ -61,3 +67,4 @@ npm run build
 
 # 8. Jalankan
 php artisan serve
+README:

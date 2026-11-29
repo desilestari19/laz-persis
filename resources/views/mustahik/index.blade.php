@@ -18,12 +18,12 @@
             <form method="GET" class="flex flex-col md:flex-row gap-2 w-full md:w-auto">
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari mustahik..."
                     class="border rounded px-3 py-2 w-full md:w-56 flex-shrink-0">
-                <select name="asnaf" class="border rounded px-3 py-2 w-full md:w-auto flex-shrink-0">
-                    <option value="">Semua Asnaf</option>
-                    @foreach(['fakir', 'miskin', 'amil', 'muallaf', 'fisabilillah'] as $a)
-                        <option value="{{ $a }}" @selected(request('asnaf') == $a)>{{ ucfirst($a) }}</option>
-                    @endforeach
-                </select>
+               <select name="kategori_asnaf" class="border rounded px-3 py-2 w-full md:w-auto flex-shrink-0">
+    <option value="">Semua Asnaf</option>
+    @foreach(['fakir', 'miskin', 'amil', 'muallaf', 'riqab', 'gharim', 'fisabilillah', 'ibnu_sabil'] as $a)
+        <option value="{{ $a }}" @selected(request('kategori_asnaf') == $a)>{{ ucfirst(str_replace('_', ' ', $a)) }}</option>
+    @endforeach
+</select>
                 <button
                     class="bg-blue-600 text-white px-4 py-2 rounded w-full md:w-auto flex-shrink-0 whitespace-nowrap">Filter</button>
             </form>
@@ -55,14 +55,19 @@
                             <td class="p-3">{{ $m->kode }}</td>
                             <td class="p-3">{{ $m->nama }}</td>
                             <td class="p-3">{{ $m->no_telepon ?? '-' }}</td>
-                            <td class="p-3">{{ ucfirst($m->asnaf ?? '-') }}</td>
+                           <td class="p-3">{{ ucfirst(str_replace('_', ' ', $m->kategori_asnaf ?? '-')) }}</td>
                             <td class="p-3">
-                                <span
-                                    class="px-2 py-1 text-xs rounded
-                                            {{ ($m->status_verifikasi ?? '') == 'terverifikasi' ? 'bg-green-100' : 'bg-yellow-100' }}">
-                                    {{ ucfirst($m->status_verifikasi ?? 'Belum') }}
-                                </span>
-                            </td>
+    @php
+        $warna = match($m->status_verifikasi) {
+            'terverifikasi' => 'bg-green-100',
+            'ditolak' => 'bg-red-100',
+            default => 'bg-yellow-100',
+        };
+    @endphp
+    <span class="px-2 py-1 text-xs rounded {{ $warna }}">
+        {{ ucfirst($m->status_verifikasi ?? 'Belum') }}
+    </span>
+</td>
                             <td class="p-3">
                                 <div class="flex gap-2">
                                     <a href="{{ route('mustahik.show', $m) }}" class="text-blue-600">Lihat</a>
@@ -84,6 +89,6 @@
             </table>
         </div>
 
-        <div class="mt-4">{{ $mustahik->links() }}</div>
+        <div class="mt-4">{{ $mustahik->withQueryString()->links() }}</div>
     </div>
 </x-app-layout>

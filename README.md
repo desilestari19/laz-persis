@@ -67,4 +67,3 @@ npm run build
 
 # 8. Jalankan
 php artisan serve
-README:
